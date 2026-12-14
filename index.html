@@ -1,10 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
     <head>
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>tv-catalog-react</title>
+        <title>Серіали</title>
+        <meta
+            name="description"
+            content="Каталог серіалів: пошук, фільтри, інформація про серіали та особиста бібліотека."
+        />
+        <link rel="preconnect" href="https://static.tvmaze.com" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script>
+            try {
+                var stored = localStorage.getItem('tv-catalog:theme');
+                var theme =
+                    stored === 'light' || stored === 'dark'
+                        ? stored
+                        : matchMedia('(prefers-color-scheme: dark)').matches
+                          ? 'dark'
+                          : 'light';
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {}
+        </script>
     </head>
     <body>
         <div id="root"></div>
