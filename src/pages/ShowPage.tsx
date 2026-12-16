@@ -8,6 +8,8 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { Show } from '../types/tvmaze';
 import { htmlToParagraphs } from '../utils/text';
 import { parseShowId } from '../utils/url';
+import { CastSection } from '../components/CastSection.tsx';
+import { EpisodesSection } from '../components/EpisodesSection.tsx';
 
 function ShowDetails({ show }: { show: Show }) {
     useDocumentTitle(`${show.name} — Серіали`);
@@ -42,6 +44,8 @@ function ShowDetails({ show }: { show: Show }) {
                     </div>
                 </div>
             </div>
+            <CastSection showId={show.id} />
+            <EpisodesSection showId={show.id} />
         </article>
     );
 }
