@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { Link } from 'react-router';
 import { getCast, getErrorMessage } from '../api/tvmaze';
 import { useAsync } from '../hooks/useAsync';
 import type { CastMember } from '../types/tvmaze';
@@ -9,18 +10,23 @@ const CAST_PREVIEW = 8;
 function CastItem({ member }: { member: CastMember }) {
     return (
         <li className="cast-item">
-            {member.person.image ? (
-                <img
-                    src={member.person.image.medium}
-                    alt=""
-                    width={210}
-                    height={295}
-                    loading="lazy"
-                />
-            ) : (
-                <div className="poster-placeholder" aria-hidden="true" />
-            )}
-            <p className="cast-item__name">{member.person.name}</p>
+            <Link
+                to={`/person/${member.person.id}`}
+                className="cast-item__link"
+            >
+                {member.person.image ? (
+                    <img
+                        src={member.person.image.medium}
+                        alt=""
+                        width={210}
+                        height={295}
+                        loading="lazy"
+                    />
+                ) : (
+                    <div className="poster-placeholder" aria-hidden="true" />
+                )}
+                <p className="cast-item__name">{member.person.name}</p>
+            </Link>
             <p className="cast-item__character">{member.character.name}</p>
         </li>
     );

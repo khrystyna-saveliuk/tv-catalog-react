@@ -45,3 +45,15 @@ export type ShowCardData = Pick<
     Show,
     'id' | 'name' | 'genres' | 'premiered' | 'rating' | 'image'
 >;
+export interface PersonDetails {
+    id: number;
+    name: string;
+    birthday: string | null;
+    deathday: string | null;
+    country: { name: string } | null;
+    image: ShowImage | null;
+}
+
+export interface CastCredit {
+    _embedded: { show: Show };
+}

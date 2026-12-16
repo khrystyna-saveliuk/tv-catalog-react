@@ -2,15 +2,9 @@ import { useCallback, useMemo, useState } from 'react';
 import { getEpisodes, getErrorMessage } from '../api/tvmaze';
 import { useAsync } from '../hooks/useAsync';
 import type { Episode } from '../types/tvmaze';
+import { formatDate } from '../utils/date';
 import { groupBySeason } from '../utils/episodes';
 import { ErrorMessage, Loading } from './Status';
-
-function formatDate(airdate: string): string {
-    return new Date(`${airdate}T00:00:00Z`).toLocaleDateString('uk-UA', {
-        dateStyle: 'long',
-        timeZone: 'UTC',
-    });
-}
 
 function EpisodeItem({ episode }: { episode: Episode }) {
     return (

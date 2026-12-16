@@ -1,4 +1,11 @@
-import type { CastMember, Episode, SearchResult, Show } from '../types/tvmaze';
+import type {
+    CastCredit,
+    CastMember,
+    Episode,
+    PersonDetails,
+    SearchResult,
+    Show,
+} from '../types/tvmaze';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'https://api.tvmaze.com';
 
@@ -81,4 +88,26 @@ export function getEpisodes(
 
 export function getShowsPage(page = 0, signal?: AbortSignal): Promise<Show[]> {
     return request<Show[]>(`/shows?page=${page}`, signal);
+}
+
+export function getPerson(
+    id: number,
+    signal?: AbortSignal,
+): Promise<PersonDetails> {
+    return request<PersonDetails>(`/people/${id}`, signal);
+}
+
+export async function getPersonShows(
+    id: number,
+    signal?: AbortSignal,
+): Promise<Show[]> {
+    const credits = await request<CastCredit[]>(
+        `/people/${id}/castcredits?embed=show`,
+        signal,
+    );
+    const unique = new Map<number, Show>();
+    for (const credit of credits) {
+        unique.set(credit._embedded.show.id, credit._embedded.show);
+    }
+    return [...unique.values()];
 }

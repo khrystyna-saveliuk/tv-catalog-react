@@ -7,7 +7,7 @@ import { useAsync } from '../hooks/useAsync';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { Show } from '../types/tvmaze';
 import { htmlToParagraphs } from '../utils/text';
-import { parseShowId } from '../utils/url';
+import { parseId } from '../utils/url';
 import { CastSection } from '../components/CastSection.tsx';
 import { EpisodesSection } from '../components/EpisodesSection.tsx';
 import { LibraryActions } from '../components/LibraryActions.tsx';
@@ -83,7 +83,7 @@ function ShowLoader({ showId }: { showId: number }) {
 
 export function ShowPage() {
     const { id } = useParams();
-    const showId = parseShowId(id);
+    const showId = parseId(id);
 
     if (showId === null) {
         return (
