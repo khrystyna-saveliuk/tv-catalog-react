@@ -65,3 +65,8 @@ export function sortShows(shows: Show[], key: SortKey): Show[] {
             return copy.sort(byPremiered(1));
     }
 }
+export function toggleItem<T>(items: T[], item: T): T[] {
+    return items.includes(item)
+        ? items.filter((existing) => existing !== item)
+        : [...items, item];
+}
