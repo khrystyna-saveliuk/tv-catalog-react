@@ -1,6 +1,6 @@
 import type { CastMember, Episode, SearchResult, Show } from '../types/tvmaze';
 
-const BASE_URL = 'https://api.tvmaze.com';
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'https://api.tvmaze.com';
 
 export class ApiError extends Error {
     readonly status: number | null;

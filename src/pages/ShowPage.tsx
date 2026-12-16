@@ -10,6 +10,7 @@ import { htmlToParagraphs } from '../utils/text';
 import { parseShowId } from '../utils/url';
 import { CastSection } from '../components/CastSection.tsx';
 import { EpisodesSection } from '../components/EpisodesSection.tsx';
+import { LibraryActions } from '../components/LibraryActions.tsx';
 
 function ShowDetails({ show }: { show: Show }) {
     useDocumentTitle(`${show.name} — Серіали`);
@@ -33,6 +34,7 @@ function ShowDetails({ show }: { show: Show }) {
                 <div className="show-hero__info">
                     <h1 id="show-title">{show.name}</h1>
                     <ShowMeta show={show} />
+                    <LibraryActions show={show} />
                     <div className="show-summary">
                         {paragraphs.length > 0 ? (
                             paragraphs.map((text, index) => (

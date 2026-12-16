@@ -21,7 +21,6 @@
     color: var(--color-text-muted);
 }
 
-.library-page:not([data-ready]) > section,
-.library-page:not([data-ready]) ~ .site-footer {
-    visibility: hidden;
+.library-page > h1 {
+    margin: 0 0 var(--space-3);
 }
