@@ -43,24 +43,46 @@ flowchart TD
     App --> Layout
     Layout --> Header
     Layout --> Outlet["Outlet (поточна сторінка)"]
-    Layout --> Footer
+
     Outlet --> HomePage
     Outlet --> ShowPage
     Outlet --> PersonPage
     Outlet --> LibraryPage
     Outlet --> NotFoundPage
+
     HomePage --> SearchForm
     HomePage --> Filters
+    Filters --> CheckboxGroup["CheckboxGroup × 2"]
     HomePage --> ShowGrid
     ShowGrid --> ShowCard["ShowCard × N"]
-    ShowPage --> ShowDetails
+    ShowCard --> Icon
+    HomePage --> Status["Status.tsx: Loading, ErrorMessage"]
+    Status --> Icon
+
+    ShowPage --> ShowLoader
+    ShowPage --> Status
+    ShowLoader --> Status
+    ShowLoader --> ShowDetails
     ShowDetails --> ShowMeta
     ShowDetails --> LibraryActions
+    LibraryActions --> Icon
     ShowDetails --> CastSection
+    CastSection --> Status
+    CastSection --> CastList
+    CastList --> CastItem["CastItem × N"]
     ShowDetails --> EpisodesSection
-    PersonPage --> PersonDetailsView
+    EpisodesSection --> Status
+    EpisodesSection --> SeasonList
+    SeasonList --> EpisodeItem["EpisodeItem × N"]
+
+    PersonPage --> PersonLoader
+    PersonPage --> Status
+    PersonLoader --> Status
+    PersonLoader --> PersonDetailsView
     PersonDetailsView --> PersonShows
+    PersonShows --> Status
     PersonShows --> ShowGrid
+
     LibraryPage --> LibrarySection["LibrarySection × 3"]
     LibrarySection --> ShowGrid
 ```
